@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gmail Adventure | เกมทดสอบทักษะคอมพิวเตอร์ ป.4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+:root{--blue:#1769aa;--navy:#12345a;--sky:#eaf5ff;--yellow:#ffd166;--green:#16845b;--red:#d94b55;--ink:#20334a}
+*{box-sizing:border-box}body{margin:0;font-family:'Prompt',Tahoma,sans-serif;background:linear-gradient(135deg,#e9f5ff,#f7f3ff);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#125da3,#268bd2);color:white;padding:22px 16px;text-align:center;box-shadow:0 4px 16px #12345a22}
+header h1{margin:0;font-size:clamp(25px,4vw,36px)}header p{margin:6px 0 0;font-size:14px;opacity:.95}
+.wrap{max-width:850px;margin:25px auto;padding:0 15px}.panel{background:white;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 35px #17416c18}
+.center{text-align:center}.hero{font-size:65px;margin:5px}.muted{color:#65778c;font-size:14px}.tag{display:inline-block;background:#e6f3ff;color:#1769aa;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:600}
+h2{color:var(--navy);margin:8px 0 12px}.field{margin:16px 0;text-align:left}.field label{display:block;font-weight:600;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1.5px solid #cbd9e8;border-radius:12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:#268bd2;box-shadow:0 0 0 3px #268bd222}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:600;transition:.15s}button:hover{transform:translateY(-1px);filter:brightness(.98)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(120deg,#1769aa,#278bd0);color:white;box-shadow:0 5px 14px #1769aa33}.secondary{background:#edf4fa;color:#245071}.yellow{background:var(--yellow);color:#634600}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.info{background:#f2f8fd;padding:13px;border-radius:14px}.info b{display:block;color:#1769aa;font-size:20px}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.progress{height:10px;background:#e7eef5;border-radius:20px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;background:linear-gradient(90deg,#27a3d8,#28b781);width:0%;transition:.3s}
+.question{font-size:21px;font-weight:600;line-height:1.55;margin:18px 0}.options{display:grid;gap:11px}.option{width:100%;text-align:left;background:#f5f9fc;border:2px solid #e1eaf2;color:#243b53;padding:14px 16px;border-radius:14px;font-weight:400;display:flex;gap:12px;align-items:center}.option:hover:not(:disabled){border-color:#5aa4d8;background:#edf7ff}.letter{background:#dceeff;color:#1769aa;border-radius:9px;min-width:30px;height:30px;display:grid;place-items:center;font-weight:700}.option.correct{background:#e9f8f0;border-color:#37a875;color:#12633f}.option.wrong{background:#fff0f0;border-color:#dc6670;color:#9d2632}
+.feedback{margin-top:18px;padding:16px;border-radius:14px;line-height:1.65;display:none}.feedback.show{display:block}.feedback.good{background:#eaf8f0;border-left:5px solid #25a36f}.feedback.bad{background:#fff2f1;border-left:5px solid #d94b55}.feedback strong{display:block;margin-bottom:4px}
+.result-score{font-size:54px;font-weight:700;color:#1769aa}.result-list{margin-top:20px;text-align:left}.result-list div{padding:10px 12px;border-bottom:1px solid #edf1f5;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:15px}th,td{padding:10px;border-bottom:1px solid #e8eef4;text-align:left}th{background:#edf6fd;color:#174f7c}
+footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+.hidden{display:none!important}.skill{font-size:12px;color:#6c5aa7;background:#f1edff;padding:5px 10px;border-radius:20px}
+@media(max-width:560px){.info-grid{grid-template-columns:1fr}.question{font-size:18px}.panel{padding:20px}}
+@media print{header,.actions,footer,.no-print{display:none!important}body{background:white}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <h1>✉️ Gmail Adventure</h1>
+ <p>ผจญภัยพิชิตภารกิจอีเมล | ทักษะคอมพิวเตอร์ ว14211 ชั้นประถมศึกษาปีที่ 4</p>
+</header>
+<main class="wrap">
+<section id="start" class="panel center">
+ <div class="hero">📨⭐</div><span class="tag">EDUCATIONAL QUIZ GAME</span>
+ <h2>ยินดีต้อนรับสู่ Gmail Adventure!</h2>
+ <p>มาทดสอบความรู้เรื่องการใช้ E-mail (Gmail) กันเถอะ</p>
+ <div class="info-grid">
+  <div class="info">📝<b>10 ข้อ</b><small>ปรนัย 4 ตัวเลือก</small></div>
+  <div class="info">🏅<b>10 คะแนน</b><small>ข้อละ 1 คะแนน</small></div>
+  <div class="info">💡<b>เฉลยทันที</b><small>พร้อมคำอธิบาย</small></div>
+ </div>
+ <div class="field"><label for="student">ชื่อ - นามสกุลนักเรียน</label><input id="student" maxlength="80" placeholder="พิมพ์ชื่อและนามสกุล"></div>
+ <div class="field"><label for="room">ชั้น / ห้อง</label><select id="room"><option value="">-- เลือกห้องเรียน --</option><option>ป.4/1</option><option>ป.4/2</option><option>ป.4/3</option><option>ป.4/4</option><option>ป.4/5</option><option>ป.4/6</option><option>ป.4/7</option><option>ป.4/8</option><option>ป.4/9</option><option>ป.4/10</option><option>อื่น ๆ</option></select></div>
+ <p class="muted">วิธีเล่น: อ่านคำถาม เลือกคำตอบที่ถูกต้อง แล้วอ่านคำอธิบายก่อนทำข้อต่อไป</p>
+ <div class="actions"><button class="primary" onclick="startGame()">เริ่มเกม 🚀</button><button class="secondary" onclick="showHistory()">ดูประวัติคะแนน</button></div>
+</section>
+
+<section id="game" class="panel hidden">
+ <div class="topline"><span class="tag" id="qcount">ข้อ 1 / 10</span><span class="skill" id="skill">ทักษะ: รู้</span><b>⭐ คะแนน <span id="score">0</span></b></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="muted" id="studentLabel"></div>
+ <div class="question" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="actions"><button id="next" class="primary" disabled onclick="nextQuestion()">ข้อต่อไป ➜</button></div>
+</section>
+
+<section id="result" class="panel center hidden">
+ <div class="hero">🏆🎉</div><h2>จบภารกิจแล้ว เก่งมาก!</h2>
+ <p id="resultName"></p><div class="result-score"><span id="finalScore">0</span>/10</div>
+ <h3 id="grade"></h3><p id="message"></p>
+ <div class="result-list" id="skillSummary"></div>
+ <div class="actions"><button class="primary" onclick="window.print()">พิมพ์ผลคะแนน 🖨️</button><button class="secondary" onclick="showHistory()">ดูประวัติคะแนน</button><button class="yellow" onclick="location.reload()">เล่นอีกครั้ง ↻</button></div>
+</section>
+
+<section id="history" class="panel hidden">
+ <h2>📚 ประวัติการเล่นในเครื่องนี้</h2><p class="muted">ข้อมูลเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ได้ส่งขึ้นอินเทอร์เน็ต</p>
+ <div id="historyTable"></div>
+ <div class="actions"><button class="secondary" onclick="backHome()">กลับหน้าหลัก</button><button class="secondary" onclick="exportCSV()">ดาวน์โหลดคะแนน CSV</button><button class="yellow" onclick="clearHistory()">ล้างประวัติ</button></div>
+</section>
+</main>
+<footer>โรงเรียนอัสสัมชัญลำปาง | รายวิชาทักษะคอมพิวเตอร์ ว14211 | สื่อการเรียนรู้ HTML5 + CSS3 + JavaScript</footer>
+<script>
+const questions=[
+{skill:"รู้",q:"Gmail คืออะไร?",opts:["โปรแกรมวาดภาพ","บริการรับ-ส่งจดหมายอิเล็กทรอนิกส์","เกมออนไลน์","โปรแกรมคำนวณ"],a:1,why:"Gmail เป็นบริการอีเมลของ Google ใช้รับ ส่ง และจัดการจดหมายอิเล็กทรอนิกส์ผ่านอินเทอร์เน็ต เช่น ส่งข้อความถึงครูหรือเพื่อน"},
+{skill:"รู้",q:"เราต้องใช้อะไรเป็นหลักในการเข้าใช้งาน Gmail?",opts:["บัญชี Google และรหัสผ่าน","หมายเลขโทรศัพท์ของเพื่อนเท่านั้น","แผ่นซีดี","เครื่องพิมพ์"],a:0,why:"การเข้า Gmail ต้องใช้บัญชี Google และข้อมูลยืนยันตัวตน เช่น รหัสผ่าน นักเรียนควรเก็บรหัสผ่านเป็นความลับและไม่บอกผู้อื่น"},
+{skill:"เข้าใจ",q:"เหตุใดเราจึงควรเขียนหัวข้อ (Subject) ก่อนส่งอีเมล?",opts:["เพื่อทำให้อินเทอร์เน็ตเร็วขึ้น","เพื่อให้ผู้รับทราบว่าอีเมลเกี่ยวกับเรื่องอะไร","เพื่อเปลี่ยนสีตัวอักษร","เพื่อซ่อนชื่อผู้ส่ง"],a:1,why:"หัวข้อช่วยสรุปใจความสำคัญของอีเมล ทำให้ผู้รับเข้าใจเรื่องที่จะอ่านได้รวดเร็ว และค้นหาอีเมลภายหลังได้ง่าย"},
+{skill:"เข้าใจ",q:"ถ้าเราได้รับอีเมลจากคนที่ไม่รู้จักและมีลิงก์แปลก ๆ ควรทำอย่างไร?",opts:["รีบกดลิงก์ทันที","ส่งรหัสผ่านกลับไป","ไม่กดลิงก์ และแจ้งผู้ปกครองหรือครู","ส่งต่อให้เพื่อนทุกคน"],a:2,why:"อีเมลแปลกปลอมอาจเป็นการหลอกลวงหรือมีไวรัส อย่ากดลิงก์ อย่าดาวน์โหลดไฟล์ และควรปรึกษาครูหรือผู้ปกครอง"},
+{skill:"จำ",q:"ช่องใดใช้พิมพ์ที่อยู่อีเมลของผู้รับ?",opts:["Subject","To","Drafts","Spam"],a:1,why:"ช่อง To ใช้ระบุที่อยู่อีเมลของผู้รับ ส่วน Subject ใช้ใส่หัวข้อ Drafts คือฉบับร่าง และ Spam คือจดหมายขยะ"},
+{skill:"จำ",q:"จดหมายที่เขียนไว้แต่ยังไม่ได้กดส่ง มักถูกเก็บไว้ที่ใด?",opts:["Sent","Trash","Drafts","Inbox"],a:2,why:"Drafts หรือ ฉบับร่าง เป็นที่เก็บอีเมลที่ยังเขียนไม่เสร็จหรือยังไม่ได้ส่ง ส่วน Sent คืออีเมลที่ส่งแล้ว Inbox คือกล่องจดหมายเข้า"},
+{skill:"นำไปใช้",q:"นักเรียนต้องการส่งการบ้านให้ครูทาง Gmail ควรทำอย่างไร?",opts:["กดเขียน (Compose) ใส่อีเมลครู เขียนหัวข้อและข้อความ แล้วแนบไฟล์ก่อนกดส่ง","ลบอีเมลของครู","พิมพ์การบ้านในช่องค้นหา Google","ส่งรหัสผ่านให้ครู"],a:0,why:"เริ่มจาก Compose หรือเขียน ใส่ที่อยู่อีเมลครูในช่อง To ระบุหัวข้อ เขียนข้อความ แนบไฟล์การบ้านให้ถูกต้อง แล้วตรวจสอบก่อนกด Send"},
+{skill:"นำไปใช้",q:"หากต้องการแนบรูปภาพการบ้านไปกับอีเมล ควรเลือกสัญลักษณ์ใด?",opts:["ถังขยะ","คลิปหนีบกระดาษ","รูปดาว","แว่นขยาย"],a:1,why:"สัญลักษณ์คลิปหนีบกระดาษหมายถึงแนบไฟล์ (Attach files) ใช้เพิ่มรูปภาพหรือเอกสารจากอุปกรณ์เข้าไปในอีเมล"},
+{skill:"นำไปใช้",q:"นักเรียนส่งอีเมลผิดคนและยังไม่ได้ส่งจริง ๆ ก่อนกด Send ควรทำอย่างไร?",opts:["ตรวจสอบและแก้ไขช่อง To ให้ถูกต้องก่อนส่ง","ส่งไปก่อนแล้วค่อยแก้ทีหลัง","บอกรหัสผ่านให้ผู้รับ","ปิดหน้าจอทันทีโดยไม่ตรวจสอบ"],a:0,why:"ก่อนส่งทุกครั้งควรตรวจสอบที่อยู่อีเมลผู้รับ หัวข้อ ข้อความ และไฟล์แนบให้ถูกต้อง เพื่อป้องกันการส่งข้อมูลผิดคน"},
+{skill:"นำไปใช้",q:"เมื่อได้รับอีเมลจากครูและต้องการตอบกลับผู้ส่งโดยตรง ควรกดปุ่มใด?",opts:["Delete","Reply","Compose","Spam"],a:1,why:"Reply หรือ ตอบกลับ ใช้เขียนข้อความตอบผู้ส่งอีเมลฉบับนั้นโดยตรง ช่วยให้การสนทนาต่อเนื่องอยู่ในหัวข้อเดิม"}
+];
+let index=0,score=0,answers=[],studentName="",roomName="";
+const $=id=>document.getElementById(id);
+function show(id){["start","game","result","history"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function startGame(){
+ studentName=$("student").value.trim();roomName=$("room").value;
+ if(!studentName){alert("กรุณากรอกชื่อ - นามสกุลก่อนเริ่มเกม");$("student").focus();return}
+ if(!roomName){alert("กรุณาเลือกชั้น / ห้องก่อนเริ่มเกม");$("room").focus();return}
+ index=0;score=0;answers=[];$("score").textContent=score;$("studentLabel").textContent="ผู้เล่น: "+studentName+" | "+roomName;show("game");renderQuestion();
+}
+function renderQuestion(){
+ const q=questions[index];$("qcount").textContent=`ข้อ ${index+1} / ${questions.length}`;$("skill").textContent="ทักษะ: "+q.skill;
+ $("bar").style.width=(index/questions.length*100)+"%";$("question").textContent=q.q;
+ $("options").innerHTML="";$("feedback").className="feedback";$("feedback").innerHTML="";$("next").disabled=true;
+ q.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${"กขคง"[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=opt;b.onclick=()=>choose(i);$("options").appendChild(b)});
+}
+function choose(choice){
+ const q=questions[index],buttons=[...$("options").querySelectorAll("button")];if(buttons.some(b=>b.disabled))return;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&choice!==q.a)b.classList.add("wrong")});
+ const ok=choice===q.a;if(ok)score++;answers.push({skill:q.skill,correct:ok});
+ $("score").textContent=score;$("bar").style.width=((index+1)/questions.length*100)+"%";
+ const fb=$("feedback");fb.className="feedback show "+(ok?"good":"bad");
+ fb.innerHTML=`<strong>${ok?"✅ ถูกต้อง เก่งมาก!":"❌ ยังไม่ถูกต้อง ไม่เป็นไร ลองเรียนรู้กันนะ"}</strong><b>เฉลย: ${"กขคง"[q.a]}. ${q.opts[q.a]}</b><div>${q.why}</div>`;
+ $("next").disabled=false;$("next").textContent=index===questions.length-1?"ดูผลคะแนน 🏆":"ข้อต่อไป ➜";
+}
+function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}else finish()}
+function finish(){
+ show("result");$("finalScore").textContent=score;$("resultName").textContent=studentName+" | "+roomName;
+ let grade=score>=9?"ยอดเยี่ยม! 🌟":score>=7?"เก่งมาก! 👏":score>=5?"ทำได้ดี! สู้ต่อไป 💪":"ฝึกฝนอีกนิดนะ นักเรียนทำได้แน่นอน ❤️";
+ $("grade").textContent=grade;$("message").textContent=score>=8?"มีความเข้าใจเรื่อง Gmail ในระดับดีมาก":score>=5?"ทบทวนข้อที่ตอบผิด แล้วลองเล่นอีกครั้ง":"แนะนำให้ทบทวนการใช้งาน Gmail และความปลอดภัยในการใช้อีเมล";
+ const skills=["รู้","เข้าใจ","จำ","นำไปใช้"];$("skillSummary").innerHTML="<h3>สรุปผลตามทักษะ</h3>"+skills.map(s=>{let total=answers.filter(a=>a.skill===s).length,got=answers.filter(a=>a.skill===s&&a.correct).length;return `<div><b>${s}</b> : ${got}/${total} คะแนน</div>`}).join("");
+ const history=JSON.parse(localStorage.getItem("gmailAdventureScores")||"[]");
+ history.unshift({name:studentName,room:roomName,score,date:new Date().toLocaleString("th-TH"),answers});
+ localStorage.setItem("gmailAdventureScores",JSON.stringify(history.slice(0,100)));
+}
+function showHistory(){show("history");const h=JSON.parse(localStorage.getItem("gmailAdventureScores")||"[]");if(!h.length){$("historyTable").innerHTML="<p>ยังไม่มีประวัติการเล่น</p>";return}
+ $("historyTable").innerHTML="<table><thead><tr><th>ชื่อ</th><th>ห้อง</th><th>คะแนน</th><th>วันที่</th></tr></thead><tbody>"+h.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.room)}</td><td><b>${x.score}/10</b></td><td>${escapeHTML(x.date)}</td></tr>`).join("")+"</tbody></table>"}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function backHome(){show("start")}
+function clearHistory(){if(confirm("ต้องการล้างประวัติคะแนนทั้งหมดในเครื่องนี้หรือไม่?")){localStorage.removeItem("gmailAdventureScores");showHistory()}}
+function exportCSV(){
+ const h=JSON.parse(localStorage.getItem("gmailAdventureScores")||"[]");if(!h.length){alert("ยังไม่มีข้อมูลคะแนน");return}
+ const rows=[["ชื่อ","ชั้น/ห้อง","คะแนน","วันที่"],...h.map(x=>[x.name,x.room,x.score+"/10",x.date])];
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download="Gmail_Adventure_Scores.csv";a.click();URL.revokeObjectURL(a.href);
+}
+</script>
+</body></html>
